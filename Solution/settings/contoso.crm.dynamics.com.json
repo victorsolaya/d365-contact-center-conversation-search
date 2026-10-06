@@ -1,0 +1,8 @@
+{
+  "EnvironmentVariables": [
+    { "SchemaName": "contoso_ConversationSearchApiUrl", "Value": "https://contoso-conversationsearch.azurewebsites.net" },
+    { "SchemaName": "contoso_ConversationSearchTenantId", "Value": "00000000-0000-0000-0000-000000000000" },
+    { "SchemaName": "contoso_ConversationSearchClientId", "Value": "00000000-0000-0000-0000-000000000000" }
+  ],
+  "ConnectionReferences": []
+}

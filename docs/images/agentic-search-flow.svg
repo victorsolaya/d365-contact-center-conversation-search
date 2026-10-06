@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Agentic search flow: planner, hybrid retrieval, parallel verifiers and grounding</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b3a39"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #c8c6c4; stroke-width: 1.5; }
+      .ai { fill: #eef6ff; stroke: #0078d4; stroke-width: 1.5; }
+      .guard { fill: #f1faf1; stroke: #107c10; stroke-width: 1.5; }
+      .agent { fill: #fff8ef; stroke: #d83b01; stroke-width: 1.5; }
+      .title { font-size: 17px; font-weight: 600; fill: #201f1e; }
+      .label { font-size: 12px; font-weight: 700; letter-spacing: 0.4px; fill: #605e5c; }
+      .text { font-size: 13px; fill: #3b3a39; }
+      .small { font-size: 12px; fill: #605e5c; }
+      .flow { stroke: #3b3a39; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1600" height="600" fill="#ffffff"/>
+  <text x="30" y="44" font-size="24" font-weight="700" fill="#201f1e">How one question is answered</text>
+  <text x="30" y="68" class="small">One planner agent, many verifier agents, and plain code for retrieval and checks in between</text>
+
+  <rect x="30" y="100" width="200" height="200" rx="10" class="box"/>
+  <text x="46" y="128" class="label">INPUT</text>
+  <text x="46" y="154" class="title">Question</text>
+  <text x="46" y="180" class="text">In natural language,</text>
+  <text x="46" y="199" class="text">from the page or from</text>
+  <text x="46" y="218" class="text">an agent (MCP tool)</text>
+  <text x="46" y="250" class="small">"Which conversations</text>
+  <text x="46" y="268" class="small">talk about long-life</text>
+  <text x="46" y="286" class="small">products?"</text>
+
+  <rect x="265" y="100" width="260" height="200" rx="10" class="ai"/>
+  <text x="281" y="128" class="label">AGENT, LARGE MODEL</text>
+  <text x="281" y="154" class="title">Planner</text>
+  <text x="281" y="180" class="text">Strict JSON schema output:</text>
+  <text x="281" y="202" class="small">- semantic query for the vectors</text>
+  <text x="281" y="221" class="small">- 8 to 25 literal keywords, with *</text>
+  <text x="281" y="240" class="small">- dates taken from the question</text>
+  <text x="281" y="259" class="small">- criteria the verifiers will apply</text>
+
+  <rect x="560" y="100" width="260" height="200" rx="10" class="box"/>
+  <text x="576" y="128" class="label">DETERMINISTIC</text>
+  <text x="576" y="154" class="title">Hybrid retrieval</text>
+  <text x="576" y="180" class="text">Vectors top 100 + BM25 top 100</text>
+  <text x="576" y="202" class="small">- reciprocal rank fusion (k = 60)</text>
+  <text x="576" y="221" class="small">- best chunk per conversation</text>
+  <text x="576" y="240" class="small">- top 40 candidates</text>
+  <text x="576" y="268" class="small">Exhaustive mode: every conversation</text>
+  <text x="576" y="286" class="small">in the date range (capped at 500)</text>
+
+  <rect x="855" y="100" width="260" height="200" rx="10" class="ai"/>
+  <text x="871" y="128" class="label">AGENTS, SMALL MODEL, UP TO 40</text>
+  <text x="871" y="154" class="title">Verifiers, in parallel</text>
+  <text x="871" y="180" class="text">Each reads one whole conversation</text>
+  <text x="871" y="202" class="small">- relevant: yes or no</text>
+  <text x="871" y="221" class="small">- confidence from 0 to 1</text>
+  <text x="871" y="240" class="small">- 1 to 3 quotes with the message number</text>
+  <text x="871" y="259" class="small">- reason in one sentence</text>
+  <text x="871" y="286" class="small">Bot templates removed before reading</text>
+
+  <rect x="1150" y="100" width="210" height="200" rx="10" class="guard"/>
+  <text x="1166" y="128" class="label">GUARDRAIL IN CODE</text>
+  <text x="1166" y="154" class="title">Grounding check</text>
+  <text x="1166" y="180" class="text">Every citation must</text>
+  <text x="1166" y="199" class="text">exist in the transcript</text>
+  <text x="1166" y="226" class="small">- unknown message: dropped</text>
+  <text x="1166" y="245" class="small">- paraphrase: replaced by</text>
+  <text x="1166" y="262" class="small">  the real message</text>
+  <text x="1166" y="281" class="small">- confidence kept within 0 and 1</text>
+
+  <rect x="1395" y="100" width="175" height="200" rx="10" class="agent"/>
+  <text x="1411" y="128" class="label">OUTPUT</text>
+  <text x="1411" y="154" class="title">Evidence</text>
+  <text x="1411" y="180" class="text">Cited conversations,</text>
+  <text x="1411" y="199" class="text">count by month,</text>
+  <text x="1411" y="218" class="text">checked / discarded,</text>
+  <text x="1411" y="237" class="text">tokens spent</text>
+  <text x="1411" y="268" class="small">Page: link to record</text>
+  <text x="1411" y="286" class="small">MCP: no customer PII</text>
+
+  <path d="M230,200 L261,200" class="flow"/>
+  <path d="M525,200 L556,200" class="flow"/>
+  <path d="M820,200 L851,200" class="flow"/>
+  <path d="M1115,200 L1146,200" class="flow"/>
+  <path d="M1360,200 L1391,200" class="flow"/>
+  <path d="M395,300 L395,322 L985,322 L985,304" class="flow"/>
+  <text x="560" y="342" class="small">The planner's criteria is the verifiers' rule: both agents share one definition of "relevant".</text>
+
+  <text x="30" y="392" class="label">GUARDRAILS AND DESIGN CHOICES</text>
+  <rect x="30" y="405" width="370" height="64" rx="8" class="guard"/>
+  <text x="46" y="430" class="text">Structured outputs with strict JSON schemas:</text>
+  <text x="46" y="450" class="small">no free-text parsing, no prompt-format drift</text>
+  <rect x="415" y="405" width="370" height="64" rx="8" class="guard"/>
+  <text x="431" y="430" class="text">Failure isolation:</text>
+  <text x="431" y="450" class="small">a failed verification is counted and shown, never fatal</text>
+  <rect x="800" y="405" width="370" height="64" rx="8" class="guard"/>
+  <text x="816" y="430" class="text">Security trimming in Dataverse:</text>
+  <text x="816" y="450" class="small">the page hides what the user's roles cannot open</text>
+  <rect x="1185" y="405" width="385" height="64" rx="8" class="guard"/>
+  <text x="1201" y="430" class="text">Human in the loop:</text>
+  <text x="1201" y="450" class="small">transcript viewer with evidence highlighted + record link</text>
+
+  <text x="30" y="510" class="label">THREE MODES: COST AGAINST RECALL</text>
+  <rect x="30" y="522" width="500" height="52" rx="8" fill="#f3f2f1" stroke="#c8c6c4" stroke-width="1.5"/>
+  <text x="46" y="545" class="text" font-weight="600">Quick</text>
+  <text x="46" y="563" class="small">Vectors on the raw question, no language model</text>
+  <rect x="550" y="522" width="500" height="52" rx="8" class="ai"/>
+  <text x="566" y="545" class="text" font-weight="600">Verified (default)</text>
+  <text x="566" y="563" class="small">Planner + hybrid retrieval + 40 verifiers in parallel</text>
+  <rect x="1070" y="522" width="500" height="52" rx="8" class="guard"/>
+  <text x="1086" y="545" class="text" font-weight="600">Exhaustive</text>
+  <text x="1086" y="563" class="small">Planner + a verifier for every conversation in the date range</text>
+</svg>

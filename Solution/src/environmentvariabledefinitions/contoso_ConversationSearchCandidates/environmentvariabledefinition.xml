@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="contoso_ConversationSearchCandidates">
+  <defaultvalue>40</defaultvalue>
+  <description default="How many conversations each verified search retrieves and checks with AI.">
+    <label description="How many conversations each verified search retrieves and checks with AI." languagecode="1033" />
+  </description>
+  <displayname default="Conversation Search - Candidate conversations">
+    <label description="Conversation Search - Candidate conversations" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

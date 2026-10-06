@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ConversationSearch.Plugins/ConversationSearch.Plugins.csproj" />
+  <Project Path="ConversationSearch.Tests/ConversationSearch.Tests.csproj" />
+  <Project Path="ConversationSearch/ConversationSearch.csproj" />
+</Solution>

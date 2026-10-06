@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="contoso_ConversationSearchTenantId">
+  <description default="Tenant of the API app registration. Leave empty for no sign-in (development only).">
+    <label description="Tenant of the API app registration. Leave empty for no sign-in (development only)." languagecode="1033" />
+  </description>
+  <displayname default="Conversation Search - Entra tenant">
+    <label description="Conversation Search - Entra tenant" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

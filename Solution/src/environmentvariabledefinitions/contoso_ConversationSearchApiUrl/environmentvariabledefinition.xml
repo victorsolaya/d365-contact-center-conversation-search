@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="contoso_ConversationSearchApiUrl">
+  <defaultvalue>http://localhost:5039</defaultvalue>
+  <description default="API URL as the browser sees it (in production, the App Service URL).">
+    <label description="API URL as the browser sees it (in production, the App Service URL)." languagecode="1033" />
+  </description>
+  <displayname default="Conversation Search - API URL">
+    <label description="Conversation Search - API URL" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

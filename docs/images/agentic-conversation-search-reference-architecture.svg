@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <title>Conversation Radar: agentic conversation search for Dynamics 365 Contact Center, reference architecture</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b3a39"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #c8c6c4; stroke-width: 1.5; }
+      .ai { fill: #eef6ff; stroke: #0078d4; stroke-width: 1.5; }
+      .agent { fill: #fff8ef; stroke: #d83b01; stroke-width: 1.5; }
+      .data { fill: #f1faf1; stroke: #107c10; stroke-width: 1.5; }
+      .title { font-size: 17px; font-weight: 600; fill: #201f1e; }
+      .text { font-size: 13px; fill: #3b3a39; }
+      .small { font-size: 12px; fill: #605e5c; }
+      .zone { font-size: 15px; font-weight: 700; letter-spacing: 0.3px; }
+      .flow { stroke: #3b3a39; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .flow2 { stroke: #3b3a39; stroke-width: 1.8; fill: none; marker-end: url(#arrow); marker-start: url(#arrow); }
+      .step circle { fill: #d83b01; }
+      .step text { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="880" fill="#ffffff"/>
+  <text x="30" y="44" font-size="24" font-weight="700" fill="#201f1e">Conversation Radar: agentic conversation search for Dynamics 365 Contact Center</text>
+  <text x="30" y="68" class="small">Reference architecture. The numbers match the dataflow steps.</text>
+
+  <!-- People -->
+  <text x="30" y="100" class="zone" fill="#605e5c">PEOPLE</text>
+  <rect x="30" y="115" width="270" height="85" rx="10" class="box"/>
+  <text x="48" y="145" class="title">Customers</text>
+  <text x="48" y="170" class="text">WhatsApp, web chat, voice</text>
+
+  <rect x="30" y="470" width="270" height="110" rx="10" class="box"/>
+  <text x="48" y="500" class="title">Supervisors and</text>
+  <text x="48" y="521" class="title">quality analysts</text>
+  <text x="48" y="546" class="text">Customer Service workspace</text>
+  <text x="48" y="566" class="small">Ask in natural language</text>
+
+  <rect x="30" y="610" width="270" height="110" rx="10" class="box"/>
+  <text x="48" y="640" class="title">Managers</text>
+  <text x="48" y="664" class="text">Teams or Microsoft 365 Copilot</text>
+  <text x="48" y="686" class="small">Ask an agent that uses the</text>
+  <text x="48" y="704" class="small">search as a tool</text>
+
+  <!-- Power Platform -->
+  <rect x="340" y="80" width="540" height="745" rx="14" fill="#faf5fb" stroke="#742774" stroke-width="2"/>
+  <text x="362" y="104" class="zone" fill="#742774">MICROSOFT DYNAMICS 365 AND POWER PLATFORM</text>
+
+  <rect x="370" y="115" width="480" height="85" rx="10" class="box"/>
+  <text x="388" y="142" class="title">Dynamics 365 Contact Center</text>
+  <text x="388" y="166" class="text">Channels, queues and routing</text>
+  <text x="388" y="187" class="small">A Copilot Studio bot answers first and hands off with context variables</text>
+
+  <rect x="370" y="230" width="480" height="110" rx="10" class="box"/>
+  <text x="388" y="257" class="title">Microsoft Dataverse</text>
+  <text x="388" y="281" class="text">msdyn_ocliveworkitem: one row per conversation</text>
+  <text x="388" y="303" class="text">msdyn_transcript and its note: transcript as JSON</text>
+  <text x="388" y="325" class="small">Security roles, environment variables</text>
+
+  <rect x="370" y="370" width="480" height="70" rx="10" class="data"/>
+  <text x="388" y="397" class="title">Dataverse plug-in (C#, asynchronous)</text>
+  <text x="388" y="420" class="small">On create of the transcript note: copy it to Blob Storage, managed identity</text>
+
+  <rect x="370" y="470" width="480" height="110" rx="10" class="box"/>
+  <text x="388" y="497" class="title">Conversation Radar page</text>
+  <text x="388" y="521" class="text">Web resource (React) inside the model-driven app</text>
+  <text x="388" y="543" class="small">Signs in with MSAL (SPA, no secret) and only reads</text>
+  <text x="388" y="562" class="small">Hides every result the user cannot open with their roles</text>
+
+  <rect x="370" y="610" width="480" height="110" rx="10" class="agent"/>
+  <text x="388" y="637" class="title">Copilot Studio agent</text>
+  <text x="388" y="661" class="text">Uses search_conversations as an MCP tool</text>
+  <text x="388" y="683" class="small">Published to Teams and Microsoft 365 Copilot</text>
+  <text x="388" y="702" class="small">OAuth 2.0 connection to the API through Microsoft Entra ID</text>
+
+  <rect x="370" y="745" width="480" height="60" rx="10" fill="#f3f2f1" stroke="#c8c6c4" stroke-width="1.5"/>
+  <text x="388" y="771" class="text">Solution: web resources, environment variables and the plug-in</text>
+  <text x="388" y="790" class="small">Packed and imported with Power Platform CLI, no secrets inside</text>
+
+  <!-- Azure -->
+  <rect x="930" y="80" width="640" height="745" rx="14" fill="#f3f8fd" stroke="#0078d4" stroke-width="2"/>
+  <text x="952" y="104" class="zone" fill="#0078d4">MICROSOFT AZURE</text>
+
+  <rect x="960" y="115" width="580" height="85" rx="10" class="data"/>
+  <text x="978" y="142" class="title">Azure Blob Storage, the source of truth</text>
+  <text x="978" y="166" class="text">transcripts/{yyyy}/{MM}/{conversationId}.json</text>
+  <text x="978" y="187" class="small">One blob per closed conversation, with retention and lifecycle policies</text>
+
+  <rect x="960" y="225" width="580" height="65" rx="10" class="box"/>
+  <text x="978" y="251" class="title">Microsoft Entra ID</text>
+  <text x="978" y="273" class="small">SPA registration (no secret), scope access_as_user, managed identities for plug-in and API</text>
+
+  <rect x="960" y="315" width="580" height="335" rx="10" fill="#ffffff" stroke="#0078d4" stroke-width="1.5"/>
+  <text x="978" y="343" class="title">Azure App Service, .NET 10 API</text>
+  <rect x="985" y="360" width="190" height="120" rx="8" class="box"/>
+  <text x="1000" y="384" class="text" font-weight="600">Security</text>
+  <text x="1000" y="405" class="small">Entra ID token on every</text>
+  <text x="1000" y="422" class="small">call, CORS for Dynamics</text>
+  <text x="1000" y="439" class="small">365, managed identity</text>
+  <text x="1000" y="456" class="small">for Blob, key on the server</text>
+  <rect x="985" y="500" width="190" height="50" rx="8" class="box"/>
+  <text x="1000" y="522" class="text" font-weight="600">REST /api</text>
+  <text x="1000" y="540" class="small">stats, transcript, search</text>
+  <rect x="985" y="575" width="190" height="50" rx="8" class="agent"/>
+  <text x="1000" y="597" class="text" font-weight="600">MCP server /mcp</text>
+  <text x="1000" y="615" class="small">stateless, read-only tool</text>
+  <rect x="1195" y="360" width="320" height="80" rx="8" class="data"/>
+  <text x="1210" y="383" class="text" font-weight="600">Ingest (background service)</text>
+  <text x="1210" y="403" class="small">reads new blobs, parses, finds the sender</text>
+  <text x="1210" y="420" class="small">context, drops bot templates, chunks, embeds</text>
+  <rect x="1195" y="450" width="320" height="95" rx="8" class="ai"/>
+  <text x="1210" y="473" class="text" font-weight="600">Search orchestrator (agentic workflow)</text>
+  <text x="1210" y="493" class="small">1 planner agent (large model)</text>
+  <text x="1210" y="510" class="small">hybrid retrieval: vectors and BM25, fused with RRF</text>
+  <text x="1210" y="527" class="small">up to 40 verifier agents, then a quote check</text>
+  <rect x="1195" y="555" width="320" height="70" rx="8" class="box"/>
+  <text x="1210" y="578" class="text" font-weight="600">Index (SQLite), a cache you can rebuild</text>
+  <text x="1210" y="598" class="small">FTS5 BM25 + vectors in memory (SIMD)</text>
+  <text x="1210" y="615" class="small">Azure AI Search when it outgrows one instance</text>
+
+  <rect x="960" y="680" width="580" height="130" rx="10" fill="#ffffff" stroke="#0078d4" stroke-width="1.5"/>
+  <text x="978" y="706" class="title">Azure OpenAI</text>
+  <text x="1100" y="706" class="small">v1 API, strict JSON schemas, no training on your data</text>
+  <rect x="985" y="720" width="165" height="75" rx="8" class="ai"/>
+  <text x="997" y="743" class="text" font-weight="600">Planner</text>
+  <text x="997" y="762" class="small">Large reasoning model</text>
+  <text x="997" y="779" class="small">1 call per question</text>
+  <rect x="1168" y="720" width="165" height="75" rx="8" class="ai"/>
+  <text x="1180" y="743" class="text" font-weight="600">Verifier</text>
+  <text x="1180" y="762" class="small">Small reasoning model</text>
+  <text x="1180" y="779" class="small">1 call per candidate</text>
+  <rect x="1351" y="720" width="165" height="75" rx="8" class="ai"/>
+  <text x="1363" y="743" class="text" font-weight="600">Embeddings</text>
+  <text x="1363" y="762" class="small">text-embedding-3-large</text>
+  <text x="1363" y="779" class="small">1024 dimensions</text>
+
+  <!-- Flows -->
+  <path d="M300,157 L366,157" class="flow"/>
+  <path d="M610,200 L610,226" class="flow"/>
+  <path d="M610,340 L610,366" class="flow"/>
+  <path d="M850,405 L900,405 L900,157 L956,157" class="flow"/>
+  <path d="M1540,157 L1555,157 L1555,400 L1519,400" class="flow"/>
+  <path d="M300,525 L366,525" class="flow"/>
+  <path d="M850,490 L915,490 L915,257 L956,257" class="flow"/>
+  <path d="M850,525 L981,525" class="flow2"/>
+  <path d="M1355,649 L1355,676" class="flow2"/>
+  <path d="M370,485 L352,485 L352,300 L366,300" class="flow2"/>
+  <path d="M300,665 L366,665" class="flow"/>
+  <path d="M850,650 L925,650 L925,600 L981,600" class="flow"/>
+
+  <!-- Step markers -->
+  <g class="step"><circle cx="333" cy="157" r="13"/><text x="333" y="157">1</text></g>
+  <g class="step"><circle cx="632" cy="214" r="13"/><text x="632" y="214">2</text></g>
+  <g class="step"><circle cx="632" cy="354" r="13"/><text x="632" y="354">3</text></g>
+  <g class="step"><circle cx="900" cy="215" r="13"/><text x="900" y="215">4</text></g>
+  <g class="step"><circle cx="1555" cy="280" r="13"/><text x="1555" y="280">5</text></g>
+  <g class="step"><circle cx="333" cy="525" r="13"/><text x="333" y="525">6</text></g>
+  <g class="step"><circle cx="915" cy="380" r="13"/><text x="915" y="380">6</text></g>
+  <g class="step"><circle cx="948" cy="525" r="13"/><text x="948" y="525">7</text></g>
+  <g class="step"><circle cx="1377" cy="663" r="13"/><text x="1377" y="663">8</text></g>
+  <g class="step"><circle cx="352" cy="395" r="13"/><text x="352" y="395">9</text></g>
+  <g class="step"><circle cx="333" cy="665" r="13"/><text x="333" y="665">10</text></g>
+  <g class="step"><circle cx="925" cy="625" r="13"/><text x="925" y="625">10</text></g>
+
+  <text x="30" y="858" class="small">Green: data path. Blue: Azure OpenAI work. Orange: where agents come in. The browser holds only a user token; the Azure OpenAI key, the blobs and the index stay server-side.</text>
+</svg>

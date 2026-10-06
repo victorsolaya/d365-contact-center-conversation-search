@@ -1,0 +1,13 @@
+<environmentvariabledefinition schemaname="contoso_ConversationSearchClientId">
+  <description default="Client ID of the app registration (SPA, no secret). Leave empty for no sign-in (development only).">
+    <label description="Client ID of the app registration (SPA, no secret). Leave empty for no sign-in (development only)." languagecode="1033" />
+  </description>
+  <displayname default="Conversation Search - API client ID">
+    <label description="Conversation Search - API client ID" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>
